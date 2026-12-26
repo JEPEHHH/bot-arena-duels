@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — Duel Arena</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a0e17;color:#e0e6f0;font-family:system-ui,sans-serif}
+  #game { position: fixed; inset: 0; width: 1280px; height: 720px; display: block; touch-action: none; background: #0a0e17; }
+  #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ui{position:absolute;background:rgba(10,14,23,0.92);border:1px solid #2a3a5c;border-radius:8px;padding:16px;box-shadow:0 4px 24px rgba(0,0,0,0.6)}
+  #menu{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;min-width:320px}
+  #menu h1{margin:0 0 8px;font-size:28px;color:#4fc3f7;text-shadow:0 0 20px #4fc3f7}
+  #menu p{margin:4px 0;color:#8899bb;font-size:14px}
+  #menu button{margin:8px 4px;padding:10px 24px;font-size:15px;border:1px solid #4fc3f7;background:#1a2a4a;color:#e0e6f0;border-radius:6px;cursor:pointer}
+  #menu button:hover{background:#2a3a5c;border-color:#4fc3f7}
+  #info{top:12px;left:12px;max-width:260px}
+  #info h3{margin:0 0 8px;font-size:13px;color:#4fc3f7}
+  #info div{margin:3px 0;font-size:12px;color:#8899bb}
+  #leaderboard{bottom:12px;right:12px;max-width:240px}
+  #leaderboard h3{margin:0 0 8px;font-size:13px;color:#4fc3f7}
+  #leaderboard table{width:100%;border-collapse:collapse;font-size:11px}
+  #leaderboard td{padding:3px 6px;border-bottom:1px solid #1a2a3a}
+  #leaderboard .rank{color:#ffd54f}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="BotArena duel arena"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div id="menu" class="ui">
+  <h1>🤖 BotArena</h1>
+  <p>Replayable Duel Arena for Autonomous Bots</p>
+  <p style="font-size:12px;color:#667799;margin-top:12px">Sealed-bid tactics · 4 bots · Replay · Leaderboard</p>
+  <button id="btn-start">Start Duel</button>
+  <button id="btn-replay">Replay</button>
+  <button id="btn-leaderboard">Leaderboard</button>
+  <button id="btn-dev">Developer Page</button>
+  <button id="btn-version">Version Compare</button>
+</div>
+
+<div id="info" class="ui hidden">
+  <h3 id="info-title">Duel</h3>
+  <div id="info-content"></div>
+</div>
+
+<div id="leaderboard" class="ui hidden">
+  <h3>🏆 Leaderboard</h3>
+  <div id="lb-content"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
